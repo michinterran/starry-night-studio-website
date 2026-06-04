@@ -3,27 +3,23 @@ import ServiceSection from './ServiceSection.jsx';
 export default function Products({ content, locale }) {
   return (
     <>
-      <ProductSection
+      <ServiceSection
         id="magicsrt"
         content={content.magic}
         locale={locale}
       />
 
-      <ProductSection
+      <ServiceSection
         id="stellara"
         content={content.stellara}
         locale={locale}
       />
 
-      <ProductSection
+      <ServiceSection
         id="findly"
         content={content.findly}
         locale={locale}
       />
     </>
   );
-}
-
-function ProductSection(props) {
-  return <ServiceSection {...props} />;
 }

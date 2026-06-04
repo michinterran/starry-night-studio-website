@@ -22,7 +22,6 @@
   --fs-section: 61.6px;
   --fs-display: 95.2px;
   --fs-decor: 168px;
-  --fs-large-body: 36.4px;
   --fs-card-title: 42px;
   --fs-body: 16.8px;
   --lh-body: 25.2px;
@@ -31,7 +30,6 @@
   --indent-sm: 72px;
   --indent-md: 112px;
   --card-pad: 52px;
-  --product-pad-top: 118px;
 }
 
 html { scroll-behavior: auto; }
@@ -75,7 +73,6 @@ section { scroll-margin-top: var(--nav-height); }
   transform: translateY(112%);
   opacity: 0;
 }
-.split-word       { display: inline; opacity: 0.42; }
 .directional-word { display: inline-block; opacity: 0.08; will-change: opacity, filter; }
 .fade-up          { opacity: 0; transform: translateY(10px); }
 
@@ -223,12 +220,6 @@ html[lang="ko"] .service-body p {
 
 html[lang="en"] .service-body p {
   word-break: normal;
-}
-
-.service-media-column {
-  display: grid;
-  gap: 26px;
-  min-width: 0;
 }
 
 .service-media-wrap {
@@ -435,7 +426,6 @@ html[lang="ko"] .service-media-placeholder span {
     --fs-section: 44px;
     --fs-display: 56px;
     --fs-decor: 82px;
-    --fs-large-body: 24px;
     --fs-card-title: 30px;
     --fs-body: 15px;
     --lh-body: 24px;
@@ -444,7 +434,6 @@ html[lang="ko"] .service-media-placeholder span {
     --indent-sm: 38px;
     --indent-md: 54px;
     --card-pad: 30px;
-    --product-pad-top: 78px;
   }
 
   html[lang="ko"] {
@@ -512,6 +501,5 @@ html[lang="ko"] .service-media-placeholder span {
 
 @media (prefers-reduced-motion: reduce) {
   .split-line-inner { transform: none; opacity: 1; }
-  .split-word { opacity: 1; }
   .fade-up { opacity: 1; transform: none; }
 }

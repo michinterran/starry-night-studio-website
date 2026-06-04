@@ -4,12 +4,6 @@ import HeadingLines from './HeadingLines.jsx';
 export default function Problem({ content, locale }) {
   const headRef = useSplitLines([locale]);
   const storyRef = useScrollStoryWords([locale]);
-  const showStars = false;
-  const starCount = 440;
-  const rand = (seed) => {
-    const value = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
-    return value - Math.floor(value);
-  };
 
   const H = {
     fontFamily: 'var(--serif)',
@@ -101,25 +95,6 @@ export default function Problem({ content, locale }) {
           font-style: ${locale === 'ko' ? 'normal' : 'italic'};
           font-weight: ${locale === 'ko' ? 700 : 400};
         }
-        .story-hidden-stars {
-          display: none;
-        }
-        .story-star-cluster {
-          position: relative;
-          width: 480px;
-          height: 360px;
-          pointer-events: none;
-          opacity: 0.98;
-        }
-        .story-star-cluster span {
-          position: absolute;
-          width: var(--star-size, 4px);
-          height: var(--star-size, 4px);
-          color: rgba(242,243,238,0.92);
-          font-size: var(--star-font, 9px);
-          line-height: 1;
-          transform: translate(-50%, -50%);
-        }
         @media (max-width: 900px) {
           .story-white-section {
             padding-top: 118px !important;
@@ -155,31 +130,7 @@ export default function Problem({ content, locale }) {
           />
         </div>
 
-        {showStars ? (
-          <div className="story-hidden-stars story-star-cluster" aria-hidden="true">
-            {Array.from({ length: starCount }).map((_, index) => {
-              const angle = rand(index + 1) * Math.PI * 2;
-              const isCore = index < 250;
-              const radiusSeed = isCore ? Math.pow(rand(index + 11), 2.1) : Math.pow(rand(index + 23), 0.72);
-              const radius = radiusSeed * (isCore ? 102 : 224);
-              const wobble = 0.78 + rand(index + 41) * 0.52;
-              const x = 240 + Math.cos(angle) * radius * wobble;
-              const y = 178 + Math.sin(angle) * radius * (0.62 + rand(index + 53) * 0.28);
-              const distance = Math.min(1, Math.hypot(x - 240, y - 178) / 224);
-              const alpha = Math.max(0.24, 1 - distance * 0.54 + rand(index + 67) * 0.22);
-              const size = index % 9 === 0 ? 5 : index % 5 === 0 ? 4 : 3;
-              return (
-                <span key={index} style={{
-                  left: `${x}px`,
-                  top: `${y}px`,
-                  '--star-alpha': alpha.toFixed(3),
-                  '--star-size': `${size}px`,
-                  '--star-font': `${size + 5}px`,
-                }}>+</span>
-              );
-            })}
-          </div>
-        ) : <div />}
+        <div />
 
         <div ref={storyRef} className="story-white-body">
           <p>

@@ -7,7 +7,7 @@ export const LINKS = {
   channel: 'https://www.youtube.com/@StarryNight_Studio',
   magicSrt: 'https://magicsrt.net/',
   stellara: 'https://stellara.kr/',
-  findly: '#contact',
+  findly: 'https://findly-hazel-mu.vercel.app/',
 };
 
 export const copy = {
@@ -15,7 +15,6 @@ export const copy = {
     nav: {
       brand: 'Starry Night Studio',
       shortBrand: 'Starry Night Studio',
-      city: 'SEOUL',
       links: [
         ['Channel', '#channel'],
         ['MagicSRT', '#magicsrt'],
@@ -229,7 +228,6 @@ export const copy = {
     nav: {
       brand: 'Starry Night Studio',
       shortBrand: 'Starry Night Studio',
-      city: 'SEOUL',
       links: [
         ['채널', '#channel'],
         ['MagicSRT', '#magicsrt'],

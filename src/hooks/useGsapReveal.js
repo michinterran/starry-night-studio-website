@@ -30,29 +30,6 @@ export function useSplitLines(deps = []) {
   return ref;
 }
 
-/* Progressive word reveal — FURO gsap_split_word style (opacity 0.18 → 1) */
-export function useSplitWords(deps = []) {
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!ref.current) return;
-    const words = ref.current.querySelectorAll('.split-word');
-    if (!words.length) return;
-    const ctx = gsap.context(() => {
-      gsap.to(words, {
-        opacity: 1,
-        duration: 0.6, ease: 'power2.out',
-        stagger: 0.06,
-        scrollTrigger: {
-          trigger: ref.current,
-          start: 'top 78%',
-        },
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, deps);
-  return ref;
-}
-
 /* Scroll-scrubbed directional word fade for large editorial titles */
 export function useDirectionalWordFade(deps = []) {
   const ref = useRef(null);
@@ -140,6 +117,38 @@ export function useScrollParagraphs(deps = []) {
         }
       );
     }, ref);
+    return () => ctx.revert();
+  }, deps);
+  return ref;
+}
+
+/* Section-scoped scrub reveal for editorial text groups */
+export function useScrubTextReveal(deps = []) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    const tokens = ref.current.querySelectorAll('.team-reveal-token');
+    if (!tokens.length) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        tokens,
+        { opacity: 0.14, filter: 'blur(5px)' },
+        {
+          opacity: 1,
+          filter: 'blur(0px)',
+          ease: 'none',
+          stagger: 0.055,
+          scrollTrigger: {
+            trigger: ref.current,
+            start: 'top 82%',
+            end: 'bottom 46%',
+            scrub: 0.45,
+          },
+        }
+      );
+    }, ref);
+
     return () => ctx.revert();
   }, deps);
   return ref;
