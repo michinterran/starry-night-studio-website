@@ -6,7 +6,21 @@ export default function Contact({ content, locale }) {
   const headRef = useSplitLines([locale]);
   const [topic, setTopic] = useState(0);
   const [form,  setForm]  = useState({name:'',email:'',msg:''});
-  const [sent,  setSent]  = useState(false);
+  const contactEmail = content.email || 's@i.co.kr';
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const selectedTopic = content.topics[topic] || content.topics[0] || 'Contact';
+    const subject = `[Starry Night Studio] ${selectedTopic}`;
+    const body = [
+      `Topic: ${selectedTopic}`,
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      '',
+      form.msg,
+    ].join('\n');
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
 
   const inp = {
     width:'100%', background:'transparent',
@@ -64,43 +78,18 @@ export default function Contact({ content, locale }) {
           }}>
             {content.body}
           </p>
-          {content.meta.map(([l,v,href]) => (
-            <div key={l} style={{ display:'flex', gap:20, alignItems:'baseline', marginBottom:11 }}>
-              <span style={{ fontFamily:'var(--sans)', fontSize:9, letterSpacing:'0.15em', textTransform:'uppercase', color:'rgba(242,243,238,0.22)', minWidth:52 }}>{l}</span>
-              {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" style={{
-                  fontFamily:'var(--sans)', fontSize:'var(--fs-body)',
-                  color:'rgba(242,243,238,0.84)', textDecoration:'none',
-                  borderBottom:'1px solid rgba(242,243,238,0.2)',
-                }}>{v}</a>
-              ) : (
-                <span style={{ fontFamily:'var(--sans)', fontSize:'var(--fs-body)', color:'rgba(242,243,238,0.78)' }}>{v}</span>
-              )}
-            </div>
-          ))}
-          <div style={{
-            marginTop:24, paddingTop:16,
-            borderTop:'1px solid rgba(241,241,241,0.07)',
-            fontFamily:'var(--sans)', fontSize:10, letterSpacing:'0.1em',
-            textTransform:'uppercase', color:'var(--accent)',
-          }}>
-            {content.cohort}
+          <div style={{ display:'flex', gap:14, alignItems:'baseline' }}>
+            <span style={{ fontFamily:'var(--sans)', fontSize:9, letterSpacing:'0.15em', textTransform:'uppercase', color:'rgba(242,243,238,0.36)', minWidth:74 }}>Contact :</span>
+            <a href={`mailto:${contactEmail}`} style={{
+              fontFamily:'var(--sans)', fontSize:'var(--fs-body)',
+              color:'rgba(242,243,238,0.84)', textDecoration:'none',
+              borderBottom:'1px solid rgba(242,243,238,0.2)',
+            }}>{contactEmail}</a>
           </div>
         </div>
 
         {/* Form */}
-        {sent ? (
-          <div style={{ paddingTop:20 }}>
-            <div style={{
-              fontFamily:'var(--serif)', fontSize:'48px',
-              fontWeight:400, color:'rgb(241,241,241)', letterSpacing:'0', marginBottom:16,
-            }}>{content.fields.received}</div>
-            <p style={{ fontFamily:'var(--sans)', fontSize:'var(--fs-body)', color:'rgba(242,243,238,0.58)', lineHeight:'var(--lh-body)' }}>
-              {content.fields.receivedBody}
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={e=>{e.preventDefault();setSent(true);}} noValidate>
+          <form onSubmit={handleSubmit}>
             <div style={{ display:'flex', flexWrap:'wrap', gap:8, marginBottom:36 }}>
               {content.topics.map((t,i) => (
                 <button key={t} type="button" onClick={()=>setTopic(i)} style={{
@@ -146,7 +135,6 @@ export default function Contact({ content, locale }) {
               onMouseLeave={e=>e.currentTarget.style.opacity='1'}
             >{content.fields.submit}</button>
           </form>
-        )}
       </div>
     </section>
   );
